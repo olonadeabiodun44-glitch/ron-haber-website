@@ -79,14 +79,19 @@ if(!seen&&page!=='book'){
   <div class="pop-bg" data-close></div>
   <div class="pop-card">
    <button class="pop-x" data-close aria-label="Close">×</button>
-   <div class="pop-img"><img src="img/brinx_live.jpg" alt="Ron Haber at the decks"><span class="pop-live"><i></i>Free sound chats open</span></div>
+   <div class="pop-img"><img src="img/late_set.jpg" alt="Ron Haber DJing a late set in New York">
+    <div class="pop-eq" aria-hidden="true">${Array.from({length:7},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div>
+    <div class="pop-plate"><b>Ron Haber</b><span>Producer &amp; DJ · BRiNX · New York</span><small><i></i>Free sound chats open</small></div>
+   </div>
    <div class="pop-body">
-    <span class="pop-free" style="--i:0">FREE · 15 MIN</span>
-    <h3 id="popT" style="--i:1">Not sure where to start?</h3>
-    <p style="--i:2">Book a free 15-minute sound chat with Ron. Tell him about your track and get honest advice on the next step.</p>
-    <ul style="--i:3"><li>Talk through your ideas and references</li><li>Find the right service for your project</li><li>No cost, no pressure</li></ul>
-    <a class="btn pop-wa" id="popGo" target="_blank" rel="noopener" style="--i:4">Book my free chat on WhatsApp</a>
-    <button class="pop-no" data-close style="--i:5">No thanks, I'm just looking</button>
+    <div class="pop-brand" style="--i:0">SHANTI<em>/</em>WAVES</div>
+    <div class="pop-tag" style="--i:1">Free 15-minute sound chat</div>
+    <h3 id="popT" style="--i:2">Let's talk about your sound.</h3>
+    <p style="--i:3">Not sure which service you need? Tell Ron about your track and get honest advice from a working producer and DJ, before you spend anything.</p>
+    <ol style="--i:4"><li>Share your idea, demo or references</li><li>Get advice on sound, direction and next steps</li><li>Pick the right service, only if it fits</li></ol>
+    <a class="btn pop-wa" id="popGo" target="_blank" rel="noopener" style="--i:5"><svg width="20" height="20" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3z"/></svg>Book my free chat</a>
+    <div class="pop-fine" style="--i:6">Via WhatsApp · No cost · No commitment</div>
+    <button class="pop-no" data-close style="--i:7">No thanks, I'm just looking</button>
    </div>
   </div></div>`);
  const pop=$('pop');let shown=false,last=null;
