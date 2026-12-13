@@ -69,4 +69,38 @@ observeAll();
 // parallax
 const px=[...document.querySelectorAll('[data-px]')];
 if(!reduce&&px.length){const f=()=>px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)el.style.transform=`translateY(${(r.top+r.height/2-innerHeight/2)*-(+el.dataset.px)}px) scale(1.08)`});addEventListener('scroll',f,{passive:true});f()}
+
+// ===== Free 15-minute sound chat popup =====
+{
+const KEY='sw_soundchat_seen';
+let seen=false;try{seen=!!localStorage.getItem(KEY)}catch(e){}
+if(!seen&&page!=='book'){
+ document.body.insertAdjacentHTML('beforeend',`<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT" aria-hidden="true">
+  <div class="pop-bg" data-close></div>
+  <div class="pop-card">
+   <button class="pop-x" data-close aria-label="Close">×</button>
+   <div class="pop-img"><img src="img/brinx_live.jpg" alt="Ron Haber at the decks"><span class="pop-live"><i></i>Free sound chats open</span></div>
+   <div class="pop-body">
+    <span class="pop-free" style="--i:0">FREE · 15 MIN</span>
+    <h3 id="popT" style="--i:1">Not sure where to start?</h3>
+    <p style="--i:2">Book a free 15-minute sound chat with Ron. Tell him about your track and get honest advice on the next step.</p>
+    <ul style="--i:3"><li>Talk through your ideas and references</li><li>Find the right service for your project</li><li>No cost, no pressure</li></ul>
+    <a class="btn pop-wa" id="popGo" target="_blank" rel="noopener" style="--i:4">Book my free chat on WhatsApp</a>
+    <button class="pop-no" data-close style="--i:5">No thanks, I'm just looking</button>
+   </div>
+  </div></div>`);
+ const pop=$('pop');let shown=false,last=null;
+ $('popGo').href=waLink("Hi Ron! I'd like to book the free 15-minute sound chat about my track.");
+ const remember=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
+ const open=()=>{if(shown||wa.classList.contains('open'))return;shown=true;remember();last=document.activeElement;pop.classList.add('show');pop.setAttribute('aria-hidden','false');setTimeout(()=>pop.querySelector('.pop-x').focus(),400);removeEventListener('scroll',onScroll)};
+ const close=()=>{pop.classList.remove('show');pop.setAttribute('aria-hidden','true');last?.focus?.()};
+ pop.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()});
+ $('popGo').addEventListener('click',()=>setTimeout(close,200));
+ document.addEventListener('keydown',e=>{if(!pop.classList.contains('show'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...pop.querySelectorAll('button,a')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+ const onScroll=()=>{const h=document.documentElement;if(scrollY/(h.scrollHeight-innerHeight)>.5)open()};
+ addEventListener('scroll',onScroll,{passive:true});
+ setTimeout(open,20000);
+ window.showSoundChat=()=>{shown=false;open()};
+}
+}
 }
