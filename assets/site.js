@@ -108,4 +108,51 @@ if(!seen&&page!=='book'){
  window.showSoundChat=()=>{shown=false;open()};
 }
 }
+
+// ===== Broken screen effects =====
+{
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// jittered grid -> triangles (glass shards)
+const makeShards=(cols,rows,seed)=>{let x=seed;const rnd=()=>(x=(x*9301+49297)%233280)/233280;
+ const P=[];for(let r=0;r<=rows;r++){P.push([]);for(let c=0;c<=cols;c++){const edgeX=c===0||c===cols,edgeY=r===0||r===rows;P[r].push([c/cols*100+(edgeX?0:(rnd()-.5)*70/cols),r/rows*100+(edgeY?0:(rnd()-.5)*70/rows)])}}
+ const T=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const a=P[r][c],b=P[r][c+1],d=P[r+1][c],e=P[r+1][c+1];if(rnd()>.5){T.push([a,b,e],[a,e,d])}else{T.push([a,b,d],[b,e,d])}}
+ return T};
+const build=(box,src,pos,cols,rows,seed)=>{
+ const T=makeShards(cols,rows,seed),wrap=document.createElement('div');wrap.className='shards';
+ wrap.innerHTML=T.map((t,k)=>{const cx=(t[0][0]+t[1][0]+t[2][0])/3,cy=(t[0][1]+t[1][1]+t[2][1])/3;
+  return `<i style="--k:${k};background-image:url('${src}');background-position:${pos};clip-path:polygon(${t.map(p=>p[0].toFixed(2)+'% '+p[1].toFixed(2)+'%').join(',')})" data-c="${cx},${cy}"></i>`}).join('');
+ box.prepend(wrap);return {wrap,T,els:[...wrap.children]};
+};
+if(!RM){
+ // 1) hero / page header: shatter on scroll
+ document.querySelectorAll('.hero,.ph').forEach((h,hi)=>{
+  const img=h.querySelector(':scope>img');if(!img)return;
+  const pos=getComputedStyle(img).objectPosition||'center';
+  const {wrap,T,els}=build(h,img.getAttribute('src'),pos,6,4,17+hi);
+  img.style.opacity='0';
+  const cr=document.createElementNS('http://www.w3.org/2000/svg','svg');cr.setAttribute('class','cracks');cr.setAttribute('viewBox','0 0 100 100');cr.setAttribute('preserveAspectRatio','none');
+  cr.innerHTML=T.map(t=>`<path d="M${t[0]}L${t[1]}L${t[2]}Z"/>`).join('');h.insertBefore(cr,wrap.nextSibling);
+  const data=els.map(el=>{const[cx,cy]=el.dataset.c.split(',').map(Number);const dx=cx-50,dy=cy-50,l=Math.hypot(dx,dy)||1;return{el,dx:dx/l,dy:dy/l,r:(Math.sin(cx*12.9+cy*78.2)*43758.5%1)*40,s:.6+Math.abs(Math.sin(cx+cy))*0.9}});
+  let raf=0;const upd=()=>{raf=0;const H=h.offsetHeight,p=Math.min(1,Math.max(0,scrollY/(H*.85)));
+   const crack=Math.min(1,p/.12),fly=Math.max(0,(p-.08)/.92),e=fly*fly;
+   cr.style.opacity=(crack*(1-fly*1.4)).toFixed(3);
+   data.forEach(d=>{const g=crack*.012;d.el.style.transform=(e||g)?`translate(${(d.dx*(e*34*d.s+g*40)).toFixed(2)}vw,${(d.dy*(e*28*d.s+g*40)+e*18).toFixed(2)}vh) rotate(${(d.r*e).toFixed(1)}deg) scale(${(1-g-e*.18).toFixed(3)})`:'';d.el.style.opacity=(1-e*.75).toFixed(3)})};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd();
+ });
+ // 2) photos assemble from shards when they scroll in
+ window.brokenFX=()=>{
+ document.querySelectorAll('.shatter:not([data-sh])').forEach((box,bi)=>{box.dataset.sh=1;
+  const img=box.querySelector(':scope>img');if(!img)return;
+  const pos=getComputedStyle(img).objectPosition||'center';
+  const {els}=build(box,img.getAttribute('src'),pos,4,3,31+(box.dataset.sh=Math.random()*90|0));
+  els.forEach(el=>{const[cx,cy]=el.dataset.c.split(',').map(Number);const dx=cx-50,dy=cy-50;el.style.transform=`translate(${dx*1.4}%,${dy*1.4+30}%) rotate(${(dx-dy)*.6}deg) scale(.85)`});
+  revealObs.observe(box);
+ });
+ // 3) glitch headings
+ document.querySelectorAll('h2.rv:not(.gl),.ph h1:not(.gl),.hero h1:not(.gl)').forEach(h=>{h.classList.add('gl');h.dataset.t=h.innerText});
+ };
+ brokenFX();
+ document.querySelectorAll('.hero h1,.ph h1').forEach(h=>setTimeout(()=>h.classList.add('in'),1300));
+}
+}
 }

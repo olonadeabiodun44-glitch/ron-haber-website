@@ -114,11 +114,12 @@ const S=[
  {id:'mix',t:'Mix & Master',img:'duo_bw.jpg',alt:'Ron at the mixer',d:'Send your stems and get back a track that is loud, clean and ready for streaming and the club sound system.',inc:['Full mix of your stems','Master for streaming','Club-ready version','Two revisions'],p:'$150',u:'/ song'},
  {id:'dj',t:'DJ Bookings',img:'late_set.jpg',alt:'BRiNX playing a late set',d:'Ron plays solo or as BRiNX: house, techno and electronic sets for club nights, private parties and brand events.',inc:['Solo or BRiNX duo','Club, private and brand events','Sets tailored to your crowd','Travel on request'],p:'Quote',u:'per event'}];
 $('jump').innerHTML=S.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('')+'<a href="#work">Work</a><a href="#shows">Shows</a>';
-$('svcs').innerHTML=S.map((s,i)=>`<div class="svc" id="${s.id}"><div class="pic wipe"><img src="img/${s.img}" alt="${s.alt}"></div><div>
+$('svcs').innerHTML=S.map((s,i)=>`<div class="svc" id="${s.id}"><div class="pic shatter"><img src="img/${s.img}" alt="${s.alt}"></div><div>
  <div class="num rv">0${i+1}</div><h2 class="rv">${s.t}</h2><p class="lead rv">${s.d}</p>
  <ul class="inc rv">${s.inc.map(x=>`<li>${x}</li>`).join('')}</ul>
  <div class="price rv"><b>${s.p} <small>${s.u}</small></b><a href="book.html#${s.id}" class="btn">${s.id==='dj'?'Request a quote':'Book this'} <span class="ar">→</span></a></div></div></div>`).join('');
 const secs=[...document.querySelectorAll('.svc,#work,#shows')],jl=[...$('jump').children];
+window.brokenFX&&brokenFX();
 const jumpObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)jl.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
 secs.forEach(s=>jumpObs.observe(s));
 }
