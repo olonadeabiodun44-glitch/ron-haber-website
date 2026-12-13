@@ -163,7 +163,7 @@ footer{background:var(--bg);padding:72px 0 30px;color:var(--soft);font-size:15px
 @media (prefers-reduced-motion:reduce){.pop-body>*{opacity:1;transform:none}}
 /* ===== broken screen effects ===== */
 .shards{position:absolute;inset:0;z-index:0;pointer-events:none}
-.shards i{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;will-change:transform,opacity;backface-visibility:hidden}
+.shards i{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
 .hero .shards,.ph .shards{animation:settle 2.6s var(--ease) forwards;transform:scale(1.15)}
 .cracks{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:0}
 .cracks path{fill:none;stroke:rgba(255,255,255,.75);stroke-width:1.2;vector-effect:non-scaling-stroke}

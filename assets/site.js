@@ -112,6 +112,7 @@ if(!seen&&page!=='book'){
 // ===== Broken screen effects =====
 {
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LITE=matchMedia('(max-width:900px),(pointer:coarse),(hover:none)').matches||(navigator.deviceMemory&&navigator.deviceMemory<=4);
 // jittered grid -> triangles (glass shards)
 const makeShards=(cols,rows,seed)=>{let x=seed;const rnd=()=>(x=(x*9301+49297)%233280)/233280;
  const P=[];for(let r=0;r<=rows;r++){P.push([]);for(let c=0;c<=cols;c++){const edgeX=c===0||c===cols,edgeY=r===0||r===rows;P[r].push([c/cols*100+(edgeX?0:(rnd()-.5)*70/cols),r/rows*100+(edgeY?0:(rnd()-.5)*70/rows)])}}
@@ -128,6 +129,9 @@ if(!RM){
  document.querySelectorAll('.hero,.ph').forEach((h,hi)=>{
   const img=h.querySelector(':scope>img');if(!img)return;
   const pos=getComputedStyle(img).objectPosition||'center';
+  if(LITE){const T=makeShards(4,3,17+hi);const cr=document.createElementNS('http://www.w3.org/2000/svg','svg');cr.setAttribute('class','cracks');cr.setAttribute('viewBox','0 0 100 100');cr.setAttribute('preserveAspectRatio','none');cr.innerHTML=T.map(t=>`<path d="M${t[0]}L${t[1]}L${t[2]}Z"/>`).join('');img.after(cr);
+   let raf=0;const upd=()=>{raf=0;const p=Math.min(1,Math.max(0,scrollY/(h.offsetHeight*.85)));cr.style.opacity=(Math.min(1,p/.1)*(1-p)).toFixed(3);img.style.opacity=(1-p*.6).toFixed(3)};
+   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});upd();return}
   const {wrap,T,els}=build(h,img.getAttribute('src'),pos,6,4,17+hi);
   img.style.opacity='0';
   const cr=document.createElementNS('http://www.w3.org/2000/svg','svg');cr.setAttribute('class','cracks');cr.setAttribute('viewBox','0 0 100 100');cr.setAttribute('preserveAspectRatio','none');
@@ -142,6 +146,7 @@ if(!RM){
  // 2) photos assemble from shards when they scroll in
  window.brokenFX=()=>{
  document.querySelectorAll('.shatter:not([data-sh])').forEach((box,bi)=>{box.dataset.sh=1;
+  if(LITE){box.classList.remove('shatter');box.classList.add('wipe');revealObs.observe(box);return}
   const img=box.querySelector(':scope>img');if(!img)return;
   const pos=getComputedStyle(img).objectPosition||'center';
   const {els}=build(box,img.getAttribute('src'),pos,4,3,31+(box.dataset.sh=Math.random()*90|0));
