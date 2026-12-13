@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services &amp; Work — Shanti Waves</title>
+<meta name="claude:search" content="Services and portfolio page of a New York music producer and DJ website. Lists studio sessions, custom beats, mixing and mastering and DJ bookings with what's included and sample rates, plus a photo gallery, track player, past shows and studio gear. Dark nightlife styling with acid-yellow accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head><body data-page="services"><main>
+
+<header class="ph dark">
+ <img src="img/crew_bw.jpg" alt="Ron with friends from the New York scene" style="object-position:center 40%">
+ <div class="wrap">
+  <div class="crumbs fade" style="--d:.5s"><a href="index.html">Home</a> / Services &amp; Work</div>
+  <h1 class="split"><span><i style="--d:.6s">Services</i></span><span><i style="--d:.75s">&amp; work.</i></span></h1>
+  <p class="lead fade" style="--d:1s">Four ways to work with Ron, from a single beat to a full night on the decks.</p>
+ </div>
+</header>
+
+<style>
+.jump{position:sticky;top:80px;z-index:20;background:rgba(239,235,227,.92);backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+.jump .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+.jump a{flex:none;padding:9px 16px;border-radius:30px;font-size:14px;color:var(--soft);transition:all .3s}
+.jump a.on,.jump a:hover{background:var(--acid);color:#111}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);align-items:center;padding:clamp(70px,9vw,120px) 0;border-bottom:1px solid var(--line)}
+.svc:nth-child(even) .pic{order:2}
+.pic{aspect-ratio:4/3.6}
+.pic img{width:100%;height:100%;object-fit:cover}
+.svc .num{font:900 clamp(70px,9vw,120px) Archivo,sans-serif;color:transparent;-webkit-text-stroke:1px var(--line2);line-height:.8;letter-spacing:-.05em}
+.svc h2{margin:14px 0 18px}
+.inc{list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.inc li{display:flex;gap:10px;font-size:15px;color:var(--soft)}
+.inc li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--acid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.5 2.5L13 6.5' fill='none' stroke='%23111' stroke-width='2'/%3E%3C/svg%3E")}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding-top:24px;border-top:1px solid var(--line)}
+.price b{font:900 34px Archivo,sans-serif;letter-spacing:-.02em}.price b small{font:500 15px Inter;color:var(--mute)}
+@media(max-width:860px){.svc{grid-template-columns:1fr}.svc:nth-child(even) .pic{order:0}.inc{grid-template-columns:1fr}}
+</style>
+<div class="jump" role="navigation" aria-label="Services"><div class="wrap" id="jump"></div></div>
+<div class="wrap" id="svcs"></div>
+<p class="wrap note" style="padding-top:18px">Prices shown are sample rates for this preview and will be confirmed by Ron.</p>
+
+<style>
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;cursor:grab}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 clamp(260px,31%,400px);scroll-snap-align:start;position:relative;overflow:hidden;aspect-ratio:3/4}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:12px;bottom:12px;color:#fff;background:rgba(0,0,0,.72);padding:7px 12px;font-size:13px;font-weight:600}
+.arrows{display:flex;gap:8px}
+.arrows button{width:50px;height:50px;border-radius:50%;background:none;border:1px solid var(--line2);color:var(--ink);font-size:18px;cursor:pointer;transition:all .3s}
+.arrows button:hover{background:var(--acid);color:#111;border-color:var(--acid)}
+.prog{height:2px;background:var(--line);margin-top:20px}.prog i{display:block;height:100%;width:20%;background:var(--acid);transition:width .3s}
+.player{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;border:1px solid var(--line);padding:22px 26px;background:var(--panel)}
+.cover{width:64px;height:64px;flex:none;background:url(img/td3.jpg) center/cover}
+.play{width:56px;height:56px;border-radius:50%;background:var(--blue);border:0;cursor:pointer;display:grid;place-items:center;flex:none;transition:transform .2s}
+.play:hover{transform:scale(1.07)}
+.wave{flex:1 1 260px;display:flex;gap:3px;align-items:center;height:50px;cursor:pointer}
+.wave b{flex:1;background:var(--wv);border-radius:1px;transition:background .2s,transform .2s}
+.wave b.on{background:var(--blue)}
+.playing .wave b.on{animation:bob .5s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.07s)}
+@keyframes bob{to{transform:scaleY(.6)}}
+.tm{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+</style>
+<section id="work"><div class="wrap">
+ <div class="sh"><div><div class="kick rv" style="--acct:var(--blue)">Portfolio</div><h2 class="rv">Recent work.</h2></div><div class="arrows rv"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
+ <div class="gal rv" id="gal" tabindex="0" aria-label="Photo gallery"></div>
+ <div class="prog"><i id="prog"></i></div>
+ <div class="player rv" id="player">
+  <div class="cover"></div>
+  <div><b style="font:800 18px Archivo,sans-serif">Don't Text Me</b><div class="note">BRiNX · streaming on all platforms</div></div>
+  <button class="play" id="play" aria-label="Play preview"><svg width="20" height="20" viewBox="0 0 20 20" id="pico"><path d="M5 3l12 7-12 7z" fill="#fff"/></svg></button>
+  <div class="wave" id="wave"></div>
+  <div class="tm" id="tm">0:00 / 3:40</div>
+ </div>
+ <p class="note" style="margin-top:10px">Player preview. The live site will stream Ron's real tracks from Spotify or SoundCloud.</p>
+</div></section>
+
+<style>
+.shows{border-top:1px solid var(--line)}
+.show{display:grid;grid-template-columns:140px 1fr auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .4s var(--ease)}
+.show::before{content:"";position:absolute;inset:0;background:var(--acid);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease);z-index:-1}
+.show:hover{padding-inline:20px;color:#111}.show:hover::before{transform:none}.show:hover p{color:#111}
+.show .d{font:900 38px Archivo,sans-serif;letter-spacing:-.03em;line-height:1}
+.show h3{font-size:23px}.show p{color:var(--mute);transition:color .3s}
+.gear{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.gear div{border:1px solid var(--line);padding:22px;background:var(--panel)}
+.gear b{display:block;font:800 17px Archivo,sans-serif}.gear span{color:var(--mute);font-size:14px}
+@media(max-width:700px){.show{grid-template-columns:1fr;gap:6px}.gear{grid-template-columns:1fr 1fr}}
+</style>
+<section class="line" id="shows" style="isolation:isolate"><div class="wrap">
+ <div class="sh"><div><div class="kick rv">BRiNX live</div><h2 class="rv">Past shows.</h2></div><p class="note rv">Recent dates from Instagram, shown as examples</p></div>
+ <div class="shows">
+  <div class="show rv"><div class="d">Dec 11</div><div><h3>Live at Nublu</h3><p>BRiNX DJ sets before and after the live shows · NYC</p></div><span>Club night</span></div>
+  <div class="show rv"><div class="d">Mar 20</div><div><h3>Groove Factory NYC</h3><p>167 Graham Ave, Brooklyn</p></div><span>Party</span></div>
+  <a href="book.html" class="show rv"><div class="d">Next</div><div><h3>Your event here</h3><p>Booking open for clubs, parties and private events</p></div><span>Book →</span></a>
+ </div>
+ <h3 class="rv" style="font-size:26px;margin-top:80px">In the studio</h3>
+ <div class="gear" id="gear"></div>
+ <p class="note" style="margin-top:10px">Gear seen in Ron's posts.</p>
+</div></section>
+
+<div class="cta"><div class="rings" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
+ <div class="wrap" style="position:relative"><div class="kick rv">Found your service?</div><h2 class="rv">Lock in<br>your date.</h2><p class="rv">Choose a time on the booking page and Ron will confirm on WhatsApp.</p>
+ <div class="rv"><a href="book.html" class="btn">Go to booking <span class="ar">→</span></a></div></div></div>
+
+</main>
+<script src="assets/site.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const S=[
+ {id:'studio',t:'Studio Sessions',img:'studio_window.jpg',alt:'Ron recording in the studio',d:'Book time in the room and build your track hands-on. We write, program and record on real hardware, so the ideas move fast and sound alive.',inc:['Analog synths and drum machines','Recording and production help','Session files to take home','2 hour minimum'],p:'$60',u:'/ hour'},
+ {id:'beats',t:'Custom Beats',img:'td3.jpg',alt:'Yellow TD-3 bass synth',d:'An original beat made for you, built around your voice, your references and the feeling you want. No packs, no recycled loops.',inc:['Original production','Full stems included','Two rounds of changes','Exclusive rights available'],p:'$250',u:'/ beat'},
+ {id:'mix',t:'Mix & Master',img:'duo_bw.jpg',alt:'Ron at the mixer',d:'Send your stems and get back a track that is loud, clean and ready for streaming and the club sound system.',inc:['Full mix of your stems','Master for streaming','Club-ready version','Two revisions'],p:'$150',u:'/ song'},
+ {id:'dj',t:'DJ Bookings',img:'late_set.jpg',alt:'BRiNX playing a late set',d:'Ron plays solo or as BRiNX: house, techno and electronic sets for club nights, private parties and brand events.',inc:['Solo or BRiNX duo','Club, private and brand events','Sets tailored to your crowd','Travel on request'],p:'Quote',u:'per event'}];
+$('jump').innerHTML=S.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('')+'<a href="#work">Work</a><a href="#shows">Shows</a>';
+$('svcs').innerHTML=S.map((s,i)=>`<div class="svc" id="${s.id}"><div class="pic wipe"><img src="img/${s.img}" alt="${s.alt}"></div><div>
+ <div class="num rv">0${i+1}</div><h2 class="rv">${s.t}</h2><p class="lead rv">${s.d}</p>
+ <ul class="inc rv">${s.inc.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="price rv"><b>${s.p} <small>${s.u}</small></b><a href="book.html#${s.id}" class="btn">${s.id==='dj'?'Request a quote':'Book this'} <span class="ar">→</span></a></div></div></div>`).join('');
+const secs=[...document.querySelectorAll('.svc,#work,#shows')],jl=[...$('jump').children];
+const jumpObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)jl.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>jumpObs.observe(s));
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const pics=[['brinx_live.jpg','Live with BRiNX'],['hero_decks_bw.jpg','Pioneer decks, NYC'],['late_set.jpg','Late set'],['studio_window.jpg','In session'],['live_blue.jpg','Live recording'],['duo_bw.jpg','BRiNX b2b'],['td3.jpg','The TD-3'],['crew_bw.jpg','The crew']];
+const gal=$('gal');
+gal.innerHTML=pics.map(p=>`<figure><img src="img/${p[0]}" alt="${p[1]}" loading="lazy"><figcaption>${p[1]}</figcaption></figure>`).join('');
+const step=d=>gal.scrollBy({left:d*gal.firstElementChild.offsetWidth*1.04,behavior:'smooth'});
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+gal.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+const prog=()=>{const m=gal.scrollWidth-gal.clientWidth;$('prog').style.width=(20+80*(m?gal.scrollLeft/m:0))+'%'};
+gal.addEventListener('scroll',prog,{passive:true});
+const N=60,wave=$('wave');
+wave.innerHTML=Array.from({length:N},(_,i)=>`<b style="--i:${i%9};height:${Math.min(100,22+Math.abs(Math.sin(i*1.7)*55+Math.cos(i*.6)*22))}%"></b>`).join('');
+const bars=[...wave.children],T=220;let pos=0,tm=null;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const r=()=>{const k=Math.round(pos/T*N);bars.forEach((b,i)=>b.classList.toggle('on',i<k));$('tm').textContent=fmt(pos)+' / '+fmt(T)};
+$('play').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('player').classList.remove('playing');$('pico').innerHTML='<path d="M5 3l12 7-12 7z" fill="#fff"/>'}else{tm=setInterval(()=>{pos=(pos+1)%T;r()},1000);$('player').classList.add('playing');$('pico').innerHTML='<path d="M5 3h4v14H5zM11 3h4v14h-4z" fill="#fff"/>'}};
+wave.onclick=e=>{const b=wave.getBoundingClientRect();pos=Math.round((e.clientX-b.left)/b.width*T);r()};r();
+$('gear').innerHTML=[['TD-3','Analog bass line synth'],['Roland synths','Keys and sequencing'],['Pioneer DJ','Club decks and mixer'],['Drum machines','Hardware grooves']].map((g,i)=>`<div class="rv" style="--d:${i*.08}s"><b>${g[0]}</b><span>${g[1]}</span></div>`).join('');
+observeAll();
+}
+</script>
+</body></html>
