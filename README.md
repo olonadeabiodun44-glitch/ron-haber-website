@@ -1,11 +1,6 @@
-# Shanti Waves — Ron Haber
+# Ron Haber — artist homepage
 
-Three-page website for Ron Haber, NYC producer and DJ (BRiNX).
+One-page, link-first site for Ron Haber (producer & DJ, NYC, ½ of BRiNX).
+Sections: links (SoundCloud, YouTube, Instagram, BRiNX), Listen (SoundCloud player), Watch (YouTube), Photos, Contact (Instagram DM + email).
 
-- `index.html` — Home
-- `services.html` — Services & Work
-- `book.html` — Booking + FAQ
-
-## Before going live
-- Set Ron's WhatsApp number in `assets/site.js` (`WA_NUMBER`, country code + digits only)
-- Replace sample prices in `services.html` and `book.html`
+Links come from linktr.ee/bringdebrinx. Edit them in the `L`, `V` arrays and the "Also on" row in `index.html`.

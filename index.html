@@ -1,181 +1,211 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shanti Waves — Ron Haber</title>
-<meta name="claude:search" content="Home page of a three-page website for a New York music producer and DJ. Visitors see his work, services and studio process, then move to booking or a WhatsApp chat. Dark nightlife look with black-and-white club photography, acid-yellow accents, bold type and smooth scroll animations, like a record label or artist portfolio site.">
+<title>Ron Haber — Producer &amp; DJ, New York</title>
+<meta name="claude:search" content="One-page artist homepage for a New York producer and DJ. Visitors listen on SoundCloud, watch YouTube sets, open Instagram and other music links, browse photos and get in touch by DM or email. Electric blue background with glitchy VHS-style lettering and scanlines, like an artist link-in-bio page.">
+<meta name="description" content="Ron Haber, producer and DJ in New York, one half of BRiNX. Listen on SoundCloud, watch on YouTube, follow on Instagram.">
+<meta property="og:title" content="Ron Haber — Producer & DJ, New York">
+<meta property="og:description" content="Music, sets and links. One half of BRiNX.">
+<meta property="og:image" content="img/hero_decks_bw.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-</head><body data-page="home"><main>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blue:#0b2fa0;--deep:#071f6e;--ink:#fff;--soft:rgba(255,255,255,.78);--line:rgba(255,255,255,.35);--red:#ff2a6d;--cyan:#19e3ff;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--blue);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:80;background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px)}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.mono{font-family:VT323,ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head><body>
 
 <style>
-.hero{position:relative;height:100vh;min-height:640px;max-height:1000px;display:flex;align-items:flex-end;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transform:scale(1.15);animation:settle 2.6s var(--ease) forwards}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 2%,rgba(10,10,11,.25) 50%,rgba(10,10,11,.55)),linear-gradient(90deg,rgba(10,10,11,.7),transparent 60%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(48px,8vh,90px);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
-.hero h1{font-size:clamp(60px,10vw,150px);font-weight:900;letter-spacing:-.055em;line-height:.88;margin:22px 0 28px}
-.hero h1 .o i{color:transparent;-webkit-text-stroke:2px var(--ink)}
-.hero .lead{color:#dedbd2}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.now{background:rgba(10,10,11,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);padding:18px 20px;width:260px}
-.now .r{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
-.now .r i{width:9px;height:9px;border-radius:50%;background:#ff3b30;animation:blink 1.2s steps(2) infinite}
-@keyframes blink{50%{opacity:.15}}
-.now b{display:block;font:800 18px Archivo,sans-serif;margin:8px 0 12px}
-.eq{display:flex;gap:4px;align-items:end;height:34px}
-.eq i{flex:1;background:var(--acid);animation:eq 1s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.11s)}
-@keyframes eq{0%{height:12%}50%{height:100%}100%{height:30%}}
-.scroll{position:absolute;left:50%;bottom:22px;z-index:1;width:22px;height:36px;border:2px solid rgba(255,255,255,.4);border-radius:12px}
-.scroll::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--acid);animation:sc 1.6s var(--ease) infinite}
-@keyframes sc{to{transform:translateY(12px);opacity:0}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.now{display:none}.scroll{display:none}}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,47,160,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font:400 20px "Archivo Black",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.nl{display:flex;gap:26px;font-size:24px}
+.nl a{position:relative;opacity:.85;transition:opacity .2s}
+.nl a:hover{opacity:1}
+.nl a:hover::before{content:">";position:absolute;left:-14px}
+@media(max-width:640px){.nl{gap:14px;font-size:22px}.nl a:not(:last-child){display:none}.logo{font-size:17px}}
 </style>
-<header class="hero dark">
- <img src="img/hero_decks_bw.jpg" alt="Ron Haber and his BRiNX partner DJing on Pioneer decks in a New York club">
- <div class="wrap">
-  <div>
-   <div class="kick fade" style="--d:.5s">Producer · DJ · New York City</div>
-   <h1 class="split"><span><i style="--d:.6s">Sound built</i></span><span class="o"><i style="--d:.75s">in New York.</i></span></h1>
-   <p class="lead fade" style="--d:1.05s">Custom beats, hands-on studio sessions and DJ sets from Ron Haber, one half of BRiNX. Analog gear, club-tested sound.</p>
-   <div class="ctas fade" style="--d:1.2s"><a href="book.html" class="btn">Book a studio session <span class="ar">→</span></a><a href="services.html" class="btn ghost">Explore services</a></div>
-  </div>
-  <div class="now fade" style="--d:1.4s"><div class="r"><i></i>In the studio now</div><b>Beat of the day</b><div class="eq" id="eq"></div></div>
+<nav><div class="wrap"><a href="#top" class="logo">RON HABER</a><div class="nl mono"><a href="#listen">Listen</a><a href="#watch">Watch</a><a href="#photos">Photos</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,60px);align-items:center;padding-top:clamp(40px,7vw,90px);padding-bottom:clamp(36px,5vw,60px)}
+.gl{font:400 clamp(64px,10.5vw,138px)/.84 "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:-.03em;position:relative;text-shadow:5px 0 var(--red),-5px 0 var(--cyan)}
+.gl span{display:block}
+.gl::before,.gl::after{content:attr(data-t);position:absolute;inset:0;white-space:pre-line;pointer-events:none;opacity:0}
+.gl::before{color:var(--red);animation:gA 4.5s steps(1) infinite}
+.gl::after{color:var(--cyan);animation:gB 4.5s steps(1) infinite}
+.gl{animation:gJ 4.5s steps(1) infinite}
+@keyframes gA{0%,88%,100%{opacity:0}89%{opacity:.9;transform:translate(-8px,0);clip-path:inset(10% 0 62% 0)}91%{transform:translate(7px,0);clip-path:inset(58% 0 18% 0)}93%{transform:translate(-4px,0);clip-path:inset(34% 0 40% 0)}95%{opacity:.7;transform:translate(5px,0);clip-path:inset(80% 0 2% 0)}97%{opacity:0}}
+@keyframes gB{0%,88%,100%{opacity:0}89%{opacity:.9;transform:translate(8px,0);clip-path:inset(62% 0 12% 0)}91%{transform:translate(-7px,0);clip-path:inset(4% 0 72% 0)}93%{transform:translate(4px,0);clip-path:inset(44% 0 30% 0)}95%{opacity:.7;transform:translate(-5px,0);clip-path:inset(16% 0 64% 0)}97%{opacity:0}}
+@keyframes gJ{0%,88%,100%{transform:none}89%{transform:translate(3px,0) skewX(-5deg)}91%{transform:translate(-3px,0)}93%{transform:skewX(4deg)}95%{transform:translate(2px,0)}}
+.tag{font-size:clamp(24px,2.6vw,32px);margin-top:26px;line-height:1.15}
+.tag b{background:#fff;color:var(--blue);padding:0 6px;font-weight:400;white-space:nowrap}
+.sub{font-size:clamp(20px,2vw,24px);margin-top:10px;opacity:.85}
+.cursor{display:inline-block;width:.55em;height:.9em;background:#fff;vertical-align:-.08em;margin-left:4px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.pic{position:relative;aspect-ratio:4/5;outline:2px solid #fff;outline-offset:10px}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:28% center;filter:grayscale(1) contrast(1.15) brightness(1.05)}
+.pic::after{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:screen;opacity:.55}
+.pic .rec{position:absolute;z-index:2;left:12px;bottom:12px;font-size:22px;display:flex;align-items:center;gap:8px;background:rgba(7,31,110,.75);padding:2px 10px}
+.pic .rec i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:blink 1.2s steps(2) infinite}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.pic{order:-1;aspect-ratio:1.1;outline-offset:6px;margin:6px}}
+</style>
+<header class="wrap hero" id="top">
+ <div>
+  <h1 class="gl rv" data-t="RON
+HABER"><span>Ron</span><span>Haber</span></h1>
+  <p class="tag mono rv" style="--d:.15s">Producer &amp; DJ · <b>New York</b></p>
+  <p class="sub mono rv" style="--d:.25s">½ of BRiNX · 303 NYC<span class="cursor"></span></p>
  </div>
- <div class="scroll" aria-hidden="true"></div>
+ <div class="pic rv" style="--d:.1s"><img src="img/brinx_live.jpg" alt="Ron Haber DJing in a New York club"><span class="rec mono"><i></i>Live</span></div>
 </header>
 
 <style>
-.ticker{background:var(--acid);color:#111;overflow:hidden;padding:18px 0}
-.ticker div{display:flex;width:max-content;animation:tk 32s linear infinite;font:900 clamp(18px,2vw,24px) Archivo,sans-serif}
-.ticker span{padding-right:44px;white-space:nowrap}
-.ticker span::after{content:"✶";margin-left:44px}
-@keyframes tk{to{transform:translateX(-50%)}}
+.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lk{border:2px solid #fff;padding:20px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:18px;position:relative;overflow:hidden;isolation:isolate;transition:color .3s}
+.lk::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .4s var(--ease);z-index:-1}
+.lk:hover,.lk:focus-visible{color:var(--blue)}.lk:hover::before,.lk:focus-visible::before{transform:none}
+.lk svg{width:26px;height:26px;flex:none}
+.lk small{display:block;font:400 19px VT323,monospace;opacity:.8;letter-spacing:.04em}
+.more{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:23px}
+.more a{border-bottom:1px solid var(--line);transition:border-color .2s}.more a:hover{border-color:#fff}
+@media(max-width:860px){.links{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.links{grid-template-columns:1fr}}
 </style>
-<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+<section class="wrap" aria-label="Links">
+ <div class="links" id="links"></div>
+ <div class="more mono rv"><span style="opacity:.7">Also on:</span><a href="https://open.spotify.com/artist/3sdJoS2S2m4i2oA7sRo8Pb">Spotify ↗</a><a href="https://music.apple.com/il/artist/brinx/1775744157">Apple Music ↗</a><a href="https://brinx.bandcamp.com/album/chookee-3-u">Bandcamp ↗</a><a href="https://www.instagram.com/303nyc303">303 Culture ↗</a></div>
+</section>
 
 <style>
-.intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);align-items:center}
-.stack{position:relative;padding:0 10% 14% 0}
-.stack .a{aspect-ratio:3/4}
-.stack .a img,.stack .b img{width:100%;height:100%;object-fit:cover}
-.stack .b{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:1;border:8px solid var(--bg)}
-.intro p{margin-top:22px}
-.pill{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.pill span{border:1px solid var(--line);padding:8px 14px;border-radius:30px;font-size:14px;color:var(--soft);transition:all .3s}
-.pill span:hover{border-color:var(--acid);color:var(--ink)}
-.sig{margin-top:36px;display:flex;align-items:center;gap:16px}
-.sig b{font:900 28px Archivo,sans-serif;letter-spacing:-.03em}
-@media(max-width:860px){.intro{grid-template-columns:1fr}}
+.sec{padding-top:clamp(64px,9vw,110px)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px;border-top:2px solid var(--line);padding-top:16px;margin-bottom:22px}
+.sh h2{font:400 clamp(34px,4vw,48px)/1 VT323,monospace;letter-spacing:.03em}
+.sh a{font:400 22px VT323,monospace;white-space:nowrap}
+.sh a:hover{text-decoration:underline}
+.player{background:var(--deep);border:2px solid #fff;position:relative}
+.player iframe{display:block;width:100%;border:0}
+.load{width:100%;display:flex;align-items:center;gap:18px;padding:22px;background:none;border:0;color:#fff;cursor:pointer;text-align:left;font:inherit}
+.load .pl{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;transition:transform .3s var(--ease)}
+.load:hover .pl{transform:scale(1.08)}
+.load .pl::after{content:"";border-left:18px solid var(--blue);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.load b{display:block;font-size:20px}.load span{font:400 21px VT323,monospace;opacity:.8}
+.bars{margin-left:auto;display:flex;gap:3px;align-items:flex-end;height:40px}
+.bars i{width:4px;background:#fff;opacity:.85;animation:eq 1s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.13s)}
+@keyframes eq{0%{height:15%}50%{height:100%}100%{height:35%}}
+@media(max-width:560px){.bars{display:none}}
 </style>
-<section><div class="wrap intro">
- <div class="stack">
-  <div class="a shatter"><img src="img/late_set.jpg" alt="Ron and his partner playing a late set surrounded by palms"></div>
-  <div class="b shatter" style="--d:.25s"><img src="img/td3.jpg" alt="Yellow TD-3 bass synthesizer"></div>
+<section class="wrap sec" id="listen">
+ <div class="sh rv"><h2>Listen</h2><a href="https://soundcloud.com/ponchoz01p">SoundCloud ↗</a></div>
+ <div class="player rv" id="sc">
+  <button class="load" id="scLoad" aria-label="Load SoundCloud player"><span class="pl"></span><div><b>Play on SoundCloud</b><span class="mono">BRiNX · latest tracks</span></div><div class="bars" aria-hidden="true"></div></button>
  </div>
- <div>
-  <div class="kick rv">Meet Ron</div>
-  <h2 class="rv" style="margin-top:16px">Brooklyn nights.<br>Analog days.</h2>
-  <p class="lead rv">I'm Ron Haber, a producer and DJ in New York. In the studio I build tracks on hardware: bass synths, drum machines and keys you can actually touch. At night I test them on the dance floor with BRiNX.</p>
-  <p class="lead rv">That mix is what I bring to every artist I work with: ideas that start in the room and sound right in the club.</p>
-  <div class="pill rv"><span>House</span><span>Techno</span><span>Electronic</span><span>Hip-hop</span><span>Analog production</span></div>
-  <div class="sig rv"><b>Ron Haber</b><span class="note">Founder, Shanti Waves · Member of BRiNX and 303 NYC</span></div>
+</section>
+
+<style>
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vid{border:2px solid #fff;background:var(--deep)}
+.vid .fr{position:relative;aspect-ratio:16/9;background:#000 center/cover}
+.vid .fr::after{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:color;opacity:.35;transition:opacity .4s}
+.vid:hover .fr::after{opacity:0}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid button{position:absolute;inset:0;z-index:2;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.vid button span{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .3s var(--ease)}
+.vid button:hover span{transform:scale(1.1)}
+.vid button span::after{content:"";border-left:22px solid var(--blue);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.vid p{padding:12px 16px;font:400 24px VT323,monospace;letter-spacing:.03em;display:flex;justify-content:space-between}
+@media(max-width:760px){.vids{grid-template-columns:1fr}}
+</style>
+<section class="wrap sec" id="watch">
+ <div class="sh rv"><h2>Watch</h2><a href="https://youtube.com/@bringdebrinx">YouTube channel ↗</a></div>
+ <div class="vids" id="vids"></div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gal figure{margin:0;position:relative;overflow:hidden;aspect-ratio:1;cursor:zoom-in}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .5s,transform .8s var(--ease)}
+.gal figure:hover img{filter:none;transform:scale(1.05)}
+.gal figure::after{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:screen;opacity:.35;transition:opacity .5s;pointer-events:none}
+.gal figure:hover::after{opacity:0}
+@media(max-width:640px){.gal{grid-template-columns:1fr 1fr}}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(7,31,110,.94);display:none;place-items:center;padding:20px}
+.lb.on{display:grid;animation:fi .3s var(--ease)}
+@keyframes fi{from{opacity:0}}
+.lb img{max-height:86vh;width:auto;border:2px solid #fff}
+.lb button{position:absolute;top:14px;right:14px;width:48px;height:48px;border:2px solid #fff;background:none;color:#fff;font:400 28px VT323,monospace;cursor:pointer}
+</style>
+<section class="wrap sec" id="photos">
+ <div class="sh rv"><h2>Studio · Stage</h2><a href="https://www.instagram.com/shantiwaves/">More on Instagram ↗</a></div>
+ <div class="gal rv" id="gal"></div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Photo"><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></div>
+
+<style>
+.ct{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,60px);align-items:end;padding:clamp(70px,10vw,120px) 0 clamp(40px,6vw,70px)}
+.ct h2{font:400 clamp(54px,8vw,110px)/.88 "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:-.03em;text-shadow:4px 0 var(--red),-4px 0 var(--cyan)}
+.ct p{font:400 26px VT323,monospace;margin-top:18px;opacity:.9}
+.cb{display:grid;gap:12px}
+.cb a{border:2px solid #fff;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:18px;transition:background .3s,color .3s}
+.cb a:hover{background:#fff;color:var(--blue)}
+.cb a small{display:block;font:400 20px VT323,monospace;opacity:.8;word-break:break-all}
+footer{border-top:2px solid var(--line);padding:22px 0 30px;font-size:21px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;opacity:.85}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="contact">
+ <div class="ct">
+  <div class="rv"><h2>Let's<br>talk.</h2><p>Bookings, collabs, studio — send a DM or an email.</p></div>
+  <div class="cb rv" style="--d:.1s">
+   <a href="https://ig.me/m/shantiwaves"><span>Instagram DM<small>@shantiwaves</small></span><span class="mono" style="font-size:28px">↗</span></a>
+   <a href="mailto:ponchoz01p@gmail.com"><span>Email<small>ponchoz01p@gmail.com</small></span><span class="mono" style="font-size:28px">✉</span></a>
+  </div>
  </div>
-</div></section>
+ <footer class="mono"><span>© <span id="yr"></span> Ron Haber · New York</span><span>Storytellers between drops</span></footer>
+</section>
 
-<style>
-.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.card{background:var(--bg);padding:34px 28px;min-height:340px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:auto 0 0;height:0;background:var(--acid);transition:height .5s var(--ease)}
-.card>*{position:relative;transition:color .4s}
-.card:hover::before{height:100%}
-.card:hover,.card:hover p,.card:hover .more{color:#111}
-.card .n{font:800 14px Archivo,sans-serif;color:var(--mute)}
-.card svg{width:46px;height:46px;color:var(--acct);margin-top:28px;transition:color .4s,transform .5s var(--ease)}
-.card:hover svg{color:#111;transform:rotate(-8deg) scale(1.1)}
-.card h3{font-size:25px;font-weight:800;margin:30px 0 10px;letter-spacing:-.02em}
-.card p{color:var(--soft);font-size:15px;flex:1}
-.more{margin-top:22px;font-weight:700;font-size:14px;color:var(--acct)}
-@media(max-width:1000px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.svc{grid-template-columns:1fr}.card{min-height:0}}
-</style>
-<section class="line"><div class="wrap">
- <div class="sh"><div><div class="kick rv">Services</div><h2 class="rv">What I do for artists.</h2></div><a href="services.html" class="btn ghost rv">All services &amp; pricing <span class="ar">→</span></a></div>
- <div class="svc" id="svc"></div>
-</div></section>
-
-<style>
-.feat{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden}
-.feat>img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover}
-.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.92) 10%,rgba(10,10,11,.35))}
-.feat .wrap{position:relative;z-index:1;width:100%}
-.feat h2{font-size:clamp(40px,6vw,80px);max-width:780px}
-.feat .lead{margin:22px 0 34px}
-</style>
-<div class="feat dark">
- <img src="img/brinx_live.jpg" alt="BRiNX performing live in front of a brick wall" data-px=".12">
- <div class="wrap">
-  <div class="kick rv" style="--acct:#8da0ff">Live · BRiNX</div>
-  <h2 class="rv" style="margin-top:16px">Tested on dance floors across the city.</h2>
-  <p class="lead rv">From Nublu to Groove Factory in Brooklyn, BRiNX bring house and electronic sets to New York's clubs and parties. Book them for your night.</p>
-  <a href="services.html#dj" class="btn rv">Book BRiNX <span class="ar">→</span></a>
- </div>
-</div>
-
-<style>
-.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s;position:relative}
-.proc::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:var(--line)}
-.proc .bar{position:absolute;left:0;top:27px;height:1px;background:var(--acid);width:0;transition:width 2s var(--ease) .3s}
-.proc.in .bar{width:100%}
-.st{position:relative}
-.st .c{width:56px;height:56px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font:800 18px Archivo,sans-serif;transition:all .5s var(--ease);transition-delay:var(--d)}
-.proc.in .st .c{background:var(--acid);color:#111;border-color:var(--acid)}
-.st h3{font-size:21px;margin:24px 0 8px}
-.st p{color:var(--soft);font-size:15px}
-@media(max-width:860px){.proc{grid-template-columns:1fr 1fr;gap:40px 24px}.proc::before,.proc .bar{display:none}}
-@media(max-width:480px){.proc{grid-template-columns:1fr}}
-</style>
-<section><div class="wrap">
- <div class="sh"><div><div class="kick rv">How it works</div><h2 class="rv">From idea to release.</h2></div><p class="lead rv" style="max-width:420px">A simple process, so you can focus on the music.</p></div>
- <div class="proc rv" id="proc"><div class="bar"></div></div>
-</div></section>
-
-<style>
-.strip{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;height:clamp(320px,42vw,520px)}
-.strip figure{position:relative;overflow:hidden}
-.strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.strip figure:hover img{transform:scale(1.06)}
-.strip figcaption{position:absolute;left:14px;bottom:14px;color:#fff;background:rgba(0,0,0,.72);padding:7px 12px;font-size:13px;font-weight:600}
-@media(max-width:700px){.strip{grid-template-columns:1fr 1fr;height:auto}.strip figure{aspect-ratio:3/4}.strip figure:first-child{grid-column:1/-1;aspect-ratio:4/3}}
-</style>
-<section class="line"><div class="wrap">
- <div class="sh"><div><div class="kick rv">Recent work</div><h2 class="rv">Studio &amp; stage.</h2></div><a href="services.html#work" class="btn ghost rv">See the work <span class="ar">→</span></a></div>
- <div class="strip">
-  <figure class="shatter"><img src="img/duo_bw.jpg" alt="Ron and his partner behind the decks"><figcaption>BRiNX b2b</figcaption></figure>
-  <figure class="shatter" style="--d:.15s"><img src="img/studio_window.jpg" alt="Ron working in the studio with headphones on"><figcaption>In session</figcaption></figure>
-  <figure class="shatter" style="--d:.3s"><img src="img/live_blue.jpg" alt="Live recorded DJ set under blue lights"><figcaption>Live recording</figcaption></figure>
- </div>
-</div></section>
-
-<div class="cta"><div class="rings" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></div>
- <div class="wrap" style="position:relative"><div class="kick rv">Ready when you are</div><h2 class="rv">Let's cook<br>something up.</h2><p class="rv">Pick a service, choose a time and lock in your session. No back-and-forth in the DMs.</p>
- <div class="rv" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="book.html" class="btn">Book a session <span class="ar">→</span></a><a href="#" class="btn alt" data-wa="Hi Ron! I found your website and I'd like to work with you.">Chat on WhatsApp</a></div></div></div>
-
-</main>
-<script src="assets/site.js"></script>
 <script>
 {
-document.getElementById('eq').innerHTML=Array.from({length:22},(_,i)=>`<i style="--i:${i*7%11}"></i>`).join('');
-const t=['Beat production','Studio sessions','Mix & master','DJ bookings','Analog hardware','Made in NYC'].map(x=>`<span>${x.toUpperCase()}</span>`).join('');
-document.getElementById('tk').innerHTML=t+t;
-const svc=[
- ['Studio Sessions','Write and record with me on real synths and drum machines.','studio','<path d="M4 14h4v14H4zM12 8h4v20h-4zM20 4h4v24h-4zM28 12h4v16h-4z" fill="currentColor"/>'],
- ['Custom Beats','Original production built around your voice and references.','beats','<circle cx="18" cy="18" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="18" r="4" fill="currentColor"/>'],
- ['Mix & Master','A loud, clean, release-ready version of your track.','mix','<path d="M8 4v28M18 4v28M28 4v28" stroke="currentColor" stroke-width="3"/><rect x="4" y="10" width="8" height="5" fill="currentColor"/><rect x="14" y="20" width="8" height="5" fill="currentColor"/><rect x="24" y="8" width="8" height="5" fill="currentColor"/>'],
- ['DJ Bookings','Club nights, private events and parties, solo or as BRiNX.','dj','<circle cx="13" cy="18" r="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="13" cy="18" r="2" fill="currentColor"/><path d="M26 6v20M22 26h8" stroke="currentColor" stroke-width="3"/>']];
-document.getElementById('svc').innerHTML=svc.map((s,i)=>`<a href="services.html#${s[2]}" class="card rv" style="--d:${i*.1}s"><span class="n">0${i+1}</span><svg viewBox="0 0 36 36">${s[3]}</svg><h3>${s[0]}</h3><p>${s[1]}</p><span class="more">Learn more →</span></a>`).join('');
-const steps=[['Book','Choose a service and a time that works for you.'],['Talk','Share references and goals. We plan the sound together.'],['Create','We build, record and shape the track in the studio.'],['Release','Get final mixes and stems, ready for streaming.']];
-document.getElementById('proc').insertAdjacentHTML('beforeend',steps.map((s,i)=>`<div class="st" style="--d:${.3+i*.45}s"><div class="c">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join(''));
-observeAll();
+const $=id=>document.getElementById(id);
+const ico={
+ sc:'<svg viewBox="0 0 32 32" fill="currentColor"><path d="M2 19.5c0-1.2.8-2.2 2-2.4v4.8c-1.2-.2-2-1.2-2-2.4zm3-4h1v8H5zm2.5-1.5h1v9.5h-1zm2.5-1h1v10.5h-1zm2.5.5h1v10h-1zm2.5-3.5c.3-.1.7-.1 1-.1 3.4 0 6.2 2.6 6.5 5.9.4-.2.9-.3 1.5-.3 2.2 0 4 1.8 4 4s-1.8 4-4 4H15z"/></svg>',
+ yt:'<svg viewBox="0 0 32 32" fill="currentColor"><path d="M29.3 9.6c-.3-1.3-1.3-2.3-2.6-2.6C24.4 6.4 16 6.4 16 6.4s-8.4 0-10.7.6C4 7.3 3 8.3 2.7 9.6 2.1 12 2.1 16 2.1 16s0 4 .6 6.4c.3 1.3 1.3 2.3 2.6 2.6 2.3.6 10.7.6 10.7.6s8.4 0 10.7-.6c1.3-.3 2.3-1.3 2.6-2.6.6-2.4.6-6.4.6-6.4s0-4-.6-6.4zM13.2 20.2v-8.4l7.3 4.2z"/></svg>',
+ ig:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="5.5"/><circle cx="23" cy="9" r="1.2" fill="currentColor" stroke="none"/></svg>',
+ br:'<svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="3"/></svg>'};
+const L=[['SoundCloud','Listen','https://soundcloud.com/ponchoz01p','sc'],['YouTube','Watch sets','https://youtube.com/@bringdebrinx','yt'],['Instagram','@shantiwaves','https://www.instagram.com/shantiwaves/','ig'],['BRiNX','@bringdebrinx','https://www.instagram.com/bringdebrinx','br']];
+$('links').innerHTML=L.map((l,i)=>`<a class="lk rv" style="--d:${i*.08}s" href="${l[2]}" target="_blank" rel="noopener"><span>${l[0]}<small>${l[1]}</small></span>${ico[l[3]]}</a>`).join('');
+document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+
+// SoundCloud: load player on click (keeps page light)
+document.querySelector('#sc .bars').innerHTML=Array.from({length:14},(_,i)=>`<i style="--i:${i*5%9}"></i>`).join('');
+$('scLoad').onclick=()=>{$('sc').innerHTML='<iframe title="BRiNX on SoundCloud" height="450" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/ponchoz01p&color=%230b2fa0&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>'};
+
+// YouTube: thumbnail first, video on click
+const V=[['iPkmuQ4qPXk','Behind the decks'],['g_i81TOFhwU','DJ set']];
+$('vids').innerHTML=V.map((v,i)=>`<div class="vid rv" style="--d:${i*.1}s"><div class="fr" style="background-image:url(https://i.ytimg.com/vi/${v[0]}/hqdefault.jpg)"><button data-v="${v[0]}" aria-label="Play ${v[1]}"><span></span></button></div><p><span>${v[1]}</span><span>BRiNX</span></p></div>`).join('');
+$('vids').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;b.parentElement.innerHTML=`<iframe title="BRiNX video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1&rel=0"></iframe>`};
+
+// gallery + lightbox
+const P=[['hero_decks_bw.jpg','Ron and BRiNX on Pioneer decks'],['td3.jpg','TD-3 in the studio'],['late_set.jpg','Late set in New York'],['studio_window.jpg','In the studio'],['duo_bw.jpg','BRiNX back to back']];
+$('gal').innerHTML=P.map(p=>`<figure><img src="img/${p[0]}" alt="${p[1]}" loading="lazy"></figure>`).join('');
+$('gal').onclick=e=>{const i=e.target.closest('img');if(!i)return;$('lbi').src=i.src;$('lbi').alt=i.alt;$('lb').classList.add('on')};
+const close=()=>$('lb').classList.remove('on');$('lbx').onclick=close;$('lb').onclick=e=>{if(e.target===$('lb'))close()};
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+// reveal
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>o.observe(el));
+$('yr').textContent=new Date().getFullYear();
 }
 </script>
 </body></html>
