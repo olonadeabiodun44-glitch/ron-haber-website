@@ -84,7 +84,7 @@ HABER"><span>Ron</span><span>Haber</span></h1>
 </style>
 <section class="wrap" aria-label="Links">
  <div class="links" id="links"></div>
- <div class="more mono rv"><span style="opacity:.7">Also on:</span><a href="https://open.spotify.com/artist/3sdJoS2S2m4i2oA7sRo8Pb">Spotify ↗</a><a href="https://music.apple.com/il/artist/brinx/1775744157">Apple Music ↗</a><a href="https://brinx.bandcamp.com/album/chookee-3-u">Bandcamp ↗</a><a href="https://www.instagram.com/303nyc303">303 Culture ↗</a></div>
+ <div class="more mono rv"><span style="opacity:.7">Also on:</span><a href="https://music.apple.com/il/artist/brinx/1775744157">Apple Music ↗</a><a href="https://brinx.bandcamp.com/album/chookee-3-u">Bandcamp ↗</a><a href="https://www.instagram.com/303nyc303">303 Culture ↗</a></div>
 </section>
 
 <style>
@@ -106,9 +106,9 @@ HABER"><span>Ron</span><span>Haber</span></h1>
 @media(max-width:560px){.bars{display:none}}
 </style>
 <section class="wrap sec" id="listen">
- <div class="sh rv"><h2>Listen</h2><a href="https://soundcloud.com/ponchoz01p">SoundCloud ↗</a></div>
+ <div class="sh rv"><h2>Listen</h2><a href="https://open.spotify.com/artist/3sdJoS2S2m4i2oA7sRo8Pb">Spotify ↗</a></div>
  <div class="player rv" id="sc">
-  <button class="load" id="scLoad" aria-label="Load SoundCloud player"><span class="pl"></span><div><b>Play on SoundCloud</b><span class="mono">BRiNX · latest tracks</span></div><div class="bars" aria-hidden="true"></div></button>
+  <button class="load" id="scLoad" aria-label="Load Spotify player"><span class="pl"></span><div><b>Play BRiNX on Spotify</b><span class="mono">BRiNX · latest tracks</span></div><div class="bars" aria-hidden="true"></div></button>
  </div>
 </section>
 
@@ -178,17 +178,17 @@ footer{border-top:2px solid var(--line);padding:22px 0 30px;font-size:21px;displ
 {
 const $=id=>document.getElementById(id);
 const ico={
- sc:'<svg viewBox="0 0 32 32" fill="currentColor"><path d="M2 19.5c0-1.2.8-2.2 2-2.4v4.8c-1.2-.2-2-1.2-2-2.4zm3-4h1v8H5zm2.5-1.5h1v9.5h-1zm2.5-1h1v10.5h-1zm2.5.5h1v10h-1zm2.5-3.5c.3-.1.7-.1 1-.1 3.4 0 6.2 2.6 6.5 5.9.4-.2.9-.3 1.5-.3 2.2 0 4 1.8 4 4s-1.8 4-4 4H15z"/></svg>',
+ sc:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="16" cy="16" r="13"/><path d="M9.5 12.5c4.5-1.3 9.5-.8 13 1.2M10.5 16.5c3.8-1 7.6-.6 10.5 1M11.5 20.3c2.9-.7 5.7-.4 8 .8"/></svg>',
  yt:'<svg viewBox="0 0 32 32" fill="currentColor"><path d="M29.3 9.6c-.3-1.3-1.3-2.3-2.6-2.6C24.4 6.4 16 6.4 16 6.4s-8.4 0-10.7.6C4 7.3 3 8.3 2.7 9.6 2.1 12 2.1 16 2.1 16s0 4 .6 6.4c.3 1.3 1.3 2.3 2.6 2.6 2.3.6 10.7.6 10.7.6s8.4 0 10.7-.6c1.3-.3 2.3-1.3 2.6-2.6.6-2.4.6-6.4.6-6.4s0-4-.6-6.4zM13.2 20.2v-8.4l7.3 4.2z"/></svg>',
  ig:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="4" width="24" height="24" rx="7"/><circle cx="16" cy="16" r="5.5"/><circle cx="23" cy="9" r="1.2" fill="currentColor" stroke="none"/></svg>',
  br:'<svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="3"/></svg>'};
-const L=[['SoundCloud','Listen','https://soundcloud.com/ponchoz01p','sc'],['YouTube','Watch sets','https://youtube.com/@bringdebrinx','yt'],['Instagram','@shantiwaves','https://www.instagram.com/shantiwaves/','ig'],['BRiNX','@bringdebrinx','https://www.instagram.com/bringdebrinx','br']];
+const L=[['Spotify','Listen','https://open.spotify.com/artist/3sdJoS2S2m4i2oA7sRo8Pb','sc'],['YouTube','Watch sets','https://youtube.com/@bringdebrinx','yt'],['Instagram','@shantiwaves','https://www.instagram.com/shantiwaves/','ig'],['BRiNX','@bringdebrinx','https://www.instagram.com/bringdebrinx','br']];
 $('links').innerHTML=L.map((l,i)=>`<a class="lk rv" style="--d:${i*.08}s" href="${l[2]}" target="_blank" rel="noopener"><span>${l[0]}<small>${l[1]}</small></span>${ico[l[3]]}</a>`).join('');
 document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
 
 // SoundCloud: load player on click (keeps page light)
 document.querySelector('#sc .bars').innerHTML=Array.from({length:14},(_,i)=>`<i style="--i:${i*5%9}"></i>`).join('');
-$('scLoad').onclick=()=>{$('sc').innerHTML='<iframe title="BRiNX on SoundCloud" height="450" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/ponchoz01p&color=%230b2fa0&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>'};
+$('scLoad').onclick=()=>{$('sc').innerHTML='<iframe title="BRiNX on Spotify" height="452" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" src="https://open.spotify.com/embed/artist/3sdJoS2S2m4i2oA7sRo8Pb?utm_source=generator&theme=0"></iframe>'};
 
 // YouTube: thumbnail first, video on click
 const V=[['iPkmuQ4qPXk','Behind the decks'],['g_i81TOFhwU','DJ set']];
